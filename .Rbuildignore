@@ -29,3 +29,6 @@
 ^cran-release\.md$
 ^\.zenodo\.json$
 ^tools$
+^tasks$
+^wiki$
+^knowledge$
