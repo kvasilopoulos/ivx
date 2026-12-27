@@ -69,6 +69,7 @@ reference:
     contents:
       - summary.ivx
       - summary.ivx_ar
+      - predict.ivx
       - vcov.ivx
       - delta
       - extract.ivx
