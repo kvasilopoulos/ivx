@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/kvasilopoulos/ivx/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/kvasilopoulos/ivx/blob/main/inst/CITATION)
 
 Vasilopoulos Kostas and Pavlidis Efthymios (2026) ivx: Robust
 Econometric Inference. R package version 2.0.0.

@@ -112,6 +112,9 @@ Low-level functions taking a response and a design matrix.
   [`print(`*`<summary.ivx_ar>`*`)`](https://kvasilopoulos.github.io/ivx/reference/summary.ivx_ar.md)
   : Summarizing IVX-AR Model Fits
 
+- [`predict(`*`<ivx>`*`)`](https://kvasilopoulos.github.io/ivx/reference/predict.ivx.md)
+  : Predictions from an IVX fit
+
 - [`vcov(`*`<ivx>`*`)`](https://kvasilopoulos.github.io/ivx/reference/vcov.ivx.md)
   [`vcov(`*`<summary.ivx>`*`)`](https://kvasilopoulos.github.io/ivx/reference/vcov.ivx.md)
   : Calculate Variance-Covariance Matrix for a Fitted Model Object

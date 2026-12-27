@@ -17,11 +17,11 @@ these sup-functionals.
 ivx_episodic(
   object,
   scheme = c("rolling", "forward", "backward"),
-  window = 0.2,
+  window = NULL,
   robust = FALSE,
   B = 999,
   type = c("frwb", "rwb"),
-  ar_max = 5,
+  ar_max = NULL,
   dist = c("rademacher", "normal"),
   seed = NULL,
   cores = 1L
@@ -45,9 +45,12 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - window:
 
-  fraction of the sample: the window width for `"rolling"`, the warm-in
-  fraction \\\tau_L\\ for `"forward"`, and the latest start \\\tau_U\\
-  for `"backward"`.
+  shortest window as a fraction of the sample: the window width \\\pi\\
+  for `"rolling"`, the warm-in fraction \\\tau_L\\ for `"forward"`, and
+  \\1 - \tau_U\\ (\\\tau_U\\ the latest start) for `"backward"`. The
+  default `NULL` uses the settings of Demetrescu et al. (2022, Section
+  6): \\\pi = 1/3\\ for rolling and \\\tau_L = 1 - \tau_U = 1/4\\ for
+  the recursive schemes.
 
 - robust:
 
@@ -66,9 +69,11 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - ar_max:
 
-  maximum lag order of the (vector) autoregression fitted to the
-  regressors by the RWB scheme; the order is selected by BIC (Remark
-  24).
+  maximum order of the (vector) autoregression in levels fitted to the
+  regressors by the RWB scheme (Algorithm 1, Step 2); the order is
+  selected by BIC (Remark 24). The default `NULL` is \\\lfloor 4
+  (T/100)^{1/4} \rfloor + 1\\, the range used in the paper's simulations
+  (an AR(\\p + 1\\) with \\p \le 4 (T/100)^{1/4}\\).
 
 - dist:
 
@@ -118,17 +123,17 @@ predictability. Journal of Econometrics, 237(2), 105271.
 
 ``` r
 mod <- ivx(Ret ~ DP, data = kms)
-ivx_episodic(mod, scheme = "rolling", window = 0.2, B = 99, seed = 1)
+ivx_episodic(mod, scheme = "rolling", B = 99, seed = 1)
 #> 
 #> Call:
 #> ivx(formula = Ret ~ DP, data = kms, horizon = 1)
 #> 
-#> Subsample IVX tests, rolling scheme (window = 0.2), 827 windows
+#> Subsample IVX tests, rolling scheme (window = 0.3333333), 689 windows
 #> Fixed regressor wild bootstrap, B = 99
 #> 
 #>                         statistic bootstrap p
-#> sup t   (H1: beta > 0)      2.921       0.202
-#> inf t   (H1: beta < 0)    -0.4166       1.000
-#> sup t^2 (H1: beta != 0)     8.533       0.303
+#> sup t   (H1: beta > 0)      3.108      0.1313
+#> inf t   (H1: beta < 0)    -0.3195      0.9697
+#> sup t^2 (H1: beta != 0)     9.661      0.1717
 #> 
 ```

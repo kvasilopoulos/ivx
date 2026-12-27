@@ -39,7 +39,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -126,9 +126,12 @@ hlt_test(Ret ~ DP, data = kms)
 #> 
 #> Hybrid predictability test (Harvey, Leybourne & Taylor, 2021)
 #> 
-#> Selected test: T~_con (quasi-GLS-demeaned t, conservative critical value)
-#> statistic = 1.298, 5% critical value = 1.944 (alternative: beta > 0): do not reject
-#> slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298, ADF = -5.97 (p = 21, cutoff -128.6), rho_xy = -0.9485
+#> Selected test: T~_con
+#>   quasi-GLS-demeaned t, conservative critical value
+#> Alternative: beta > 0
+#> Statistic = 1.298, 5% critical value = 1.944: do not reject
+#> Slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298
+#> ADF = -5.97 (lags = 21, cutoff = -128.6), rho_xy = -0.9485
 #> 
 hlt_test(Ret ~ TBL, data = kms, alternative = "less", level = 0.1)
 #> 
@@ -138,8 +141,11 @@ hlt_test(Ret ~ TBL, data = kms, alternative = "less", level = 0.1)
 #> 
 #> Hybrid predictability test (Harvey, Leybourne & Taylor, 2021)
 #> 
-#> Selected test: T_con (OLS-demeaned t, conservative critical value)
-#> statistic = -1.403, 10% critical value = -1.306 (alternative: beta < 0): reject
-#> slope = -0.07836, t = -1.403, t (quasi-GLS) = -1.384, ADF = -6.707 (p = 6, cutoff -128.6), rho_xy = -0.05541
+#> Selected test: T_con
+#>   OLS-demeaned t, conservative critical value
+#> Alternative: beta < 0
+#> Statistic = -1.403, 10% critical value = -1.306: reject
+#> Slope = -0.07836, t = -1.403, t (quasi-GLS) = -1.384
+#> ADF = -6.707 (lags = 6, cutoff = -128.6), rho_xy = -0.05541
 #> 
 ```

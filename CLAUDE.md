@@ -26,7 +26,8 @@ regressions with persistent regressors. Rcpp/Armadillo backend.
   block bootstrap (Fan & Lee 2019); uses `quantreg`.
 - `R/ivx-sys.R` —
   [`ivx_sys()`](https://kvasilopoulos.github.io/ivx/reference/ivx_sys.md)
-  systems IVX (Magdalinos 2022); `src/ivx_sys_fit_cpp.cpp`.
+  systems IVX (Kostakis, Magdalinos & Stamatogiannis 2023);
+  `src/ivx_sys_fit_cpp.cpp`.
 - `R/ivx-boot.R` —
   [`ivx_boot()`](https://kvasilopoulos.github.io/ivx/reference/ivx_boot.md)
   residual / fixed-regressor wild bootstrap (DGRT 2023);
@@ -93,9 +94,27 @@ regressions with persistent regressors. Rcpp/Armadillo backend.
   `\rho`, `\alpha`, `\varepsilon`) become control characters and break
   the manual. Use Edit/Write, or raw strings.
 - Language is en-GB
-  ([`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html),
+  ([`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html),
   `inst/WORDLIST`).
 - Deprecated:
   [`drop1()`](https://rdrr.io/r/stats/add1.html)/[`add1()`](https://rdrr.io/r/stats/add1.html)/[`step()`](https://rdrr.io/r/stats/step.html)
   on ivx objects (RSS-based, not valid for an IV estimator). Keep them
   warning; do not extend them.
+
+## Knowledge wiki
+
+This repo’s wiki lives in `./wiki` (committed with the code; overview:
+`wiki/ivx.md`). It is linked into the shared vault at `./knowledge` (-\>
+C:), where `knowledge/CLAUDE.md` holds the rules (frontmatter,
+wikilinks, INGEST/QUERY/LINT). - Open work: skill `task`, board
+`knowledge/tasks/ivx/BOARD.md`. No other task or todo list. Work for
+another repo:
+`python knowledge/scripts/tasks.py add --repo <name> --group Triage "..."`. -
+Write the wiki to the repo wiki standard: `knowledge/REPO-WIKI.md`
+(layout, page types, frontmatter, links). Scaffold pages with
+`python knowledge/scripts/new_page.py ivx architecture|decision|runbook|integration|concept "<Title>"`. -
+Update the wiki page that describes a behaviour in the same change that
+alters it; then run `python knowledge/scripts/reindex.py` and
+`python knowledge/scripts/lint.py`. - Find things with
+`python knowledge/scripts/search.py "<terms>"` before browsing
+`knowledge/wiki/INDEX.md`. Never edit `knowledge/raw/`.

@@ -51,14 +51,14 @@ summary(mod)
 #> Call:
 #> ivx_ar(formula = Ret ~ LTY, data = kms, horizon = 1)
 #> 
-#> Auto () with AR terms q = 5
+#> Auto (BIC) with AR terms q = 1
 #> 
 #> Coefficients:
 #>     Estimate Std. Error t value Wald Ind Pr(> chi)
-#> LTY -0.06808    0.07217  -0.943    0.890     0.346
+#> LTY -0.06558    0.07053  -0.930    0.864     0.353
 #> 
-#> Joint Wald statistic:  0.8897 on 1 DF, p-value 0.3456
-#> Multiple R-squared:  0.0009652,  Adjusted R-squared:  -8.522e-06
-#> Wald AR statistic: 9.517 on 5 DF, p-value 0.09013
+#> Joint Wald statistic:  0.8644 on 1 DF, p-value 0.3525
+#> Multiple R-squared:  0.0009233,  Adjusted R-squared:  -4.666e-05
+#> Wald AR statistic: 0.7888 on 1 DF, p-value 0.3745
 #> 
 ```

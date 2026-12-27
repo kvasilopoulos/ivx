@@ -42,7 +42,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -59,22 +59,28 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - ar:
 
-  Method to include the autoregressive terms. "auto" find the optimal ar
-  order by using the information criteria. `ar = 0` reduces to simple
+  order of the autoregression fitted to the OLS residuals of the
+  predictive regression: `"auto"` selects it by `ar_ic` over `0:ar_max`,
+  `"forecast"` uses
+  [`forecast::auto.arima()`](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html)
+  with `max.q = 0`, and a non-negative integer fixes it. `ar = 0`
+  reduces to
   [`ivx`](https://kvasilopoulos.github.io/ivx/reference/ivx.md).
-  `ar > 1` uses a fixed order to estimate the model.
 
 - ar_ic:
 
-  Information criterion to be used in model selection.
+  information criterion used when `ar` is `"auto"` or `"forecast"`.
 
 - ar_max:
 
-  Maximum ar order of model to fit.
+  maximum autoregressive order considered.
 
 - ar_grid:
 
-  The ar grid sequence of which to iterate.
+  a function of one estimated AR coefficient returning the grid searched
+  around it; the grid point that minimises the variance of the
+  AR-filtered response is kept, which reproduces Table 1 of Yang et al.
+  (2020).
 
 - na.action:
 
@@ -132,8 +138,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - ...:
 
-  additional arguments to be passed to the low level regression fitting
-  functions (see [lm](https://rdrr.io/r/stats/lm.html)).
+  currently unused.
 
 - digits:
 
@@ -156,7 +161,7 @@ ivx_ar(hpi ~ log(res) + cpi, ylpc)
 #> ivx_ar(formula = hpi ~ log(res) + cpi, data = ylpc, horizon = 1)
 #> 
 #> Lag Selection:
-#> Auto (bic) with AR terms q = 4
+#> Auto (BIC) with AR terms q = 4
 #> 
 #> Coefficients:
 #>   log(res)         cpi  
@@ -170,7 +175,7 @@ ivx_ar(hpi ~ log(res) + cpi, ylpc, ar_ic = "aic")
 #>     horizon = 1)
 #> 
 #> Lag Selection:
-#> Auto (aic) with AR terms q = 4
+#> Auto (AIC) with AR terms q = 4
 #> 
 #> Coefficients:
 #>   log(res)         cpi  

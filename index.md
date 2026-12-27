@@ -191,15 +191,9 @@ ivx_ar(hpi ~ cpi, data = ylpc) %>%
 | [`hlt_test()`](https://kvasilopoulos.github.io/ivx/reference/hlt_test.md) | hybrid switching t-test (Harvey, Leybourne & Taylor 2021) |
 | [`el_test()`](https://kvasilopoulos.github.io/ivx/reference/el_test.md) | unified empirical likelihood test (Liu, Yang, Cai & Peng 2019) |
 
-The conditional likelihood test of Jansson & Moreira (2006) is not
-implemented: its critical values are conditional quantiles of a
-nonstandard joint distribution that must be obtained by numerical
-Fourier inversion (their Theorem 7), and the Q-test has higher
-finite-sample power in their own comparisons.
-
 ------------------------------------------------------------------------
 
 Please note that the ‘ivx’ project is released with a [Contributor Code
 of
-Conduct](https://github.com/kvasilopoulos/ivx/blob/master/.github/CODE_OF_CONDUCT.md).
+Conduct](https://github.com/kvasilopoulos/ivx/blob/main/.github/CODE_OF_CONDUCT.md).
 By contributing to this project, you agree to abide by its terms.

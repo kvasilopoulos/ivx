@@ -57,10 +57,15 @@ cy_test(Ret ~ DP, data = kms)
 #> 
 #> Bonferroni Q-test (Campbell & Yogo, 2006)
 #> 
-#> delta = -0.972, DF-GLS = -1.468 (p = 2), CI for c at levels (0.055, 0.082): [-9.319, 1.045], rho: [0.991, 1.001]
-#> OLS slope = 0.006193; Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
-#> 90% Bonferroni confidence interval for beta: [-0.000973, 0.01054]
-#> 5% one-sided Q-tests: H1 beta > 0 do not reject H0; H1 beta < 0 do not reject H0
+#> delta = -0.972, DF-GLS = -1.468 (lags = 2)
+#> CI for c at levels (0.055, 0.082): [-9.319, 1.045]
+#> CI for rho: [0.991, 1.001]
+#> OLS slope = 0.006193
+#> Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
+#> 90% Bonferroni CI for beta: [-0.000973, 0.01054]
+#> 5% one-sided Q-tests:
+#>   H1: beta > 0, do not reject H0
+#>   H1: beta < 0, do not reject H0
 cy_test(Ret ~ EP, data = kms)
 #> 
 #> Call:
@@ -68,10 +73,15 @@ cy_test(Ret ~ EP, data = kms)
 #> 
 #> Bonferroni Q-test (Campbell & Yogo, 2006)
 #> 
-#> delta = -0.7909, DF-GLS = -3.014 (p = 3), CI for c at levels (0.065, 0.17): [-29.24, -11.74], rho: [0.9717, 0.9886]
-#> OLS slope = 0.008694; Q-estimates at the ends of the rho interval: 0.02198, 0.01469
-#> 90% Bonferroni confidence interval for beta: [0.01056, 0.02611]
-#> 5% one-sided Q-tests: H1 beta > 0 reject H0; H1 beta < 0 do not reject H0
+#> delta = -0.7909, DF-GLS = -3.014 (lags = 3)
+#> CI for c at levels (0.065, 0.17): [-29.24, -11.74]
+#> CI for rho: [0.9717, 0.9886]
+#> OLS slope = 0.008694
+#> Q-estimates at the ends of the rho interval: 0.02198, 0.01469
+#> 90% Bonferroni CI for beta: [0.01056, 0.02611]
+#> 5% one-sided Q-tests:
+#>   H1: beta > 0, reject H0
+#>   H1: beta < 0, do not reject H0
 ```
 
 In a Monte Carlo with \\T = 200\\ and 500 replications, the right-tailed
@@ -178,9 +188,10 @@ construction —
 are the feasible versions where the control variable is built from the
 predictor’s own innovations.
 [`elliott_cf()`](https://kvasilopoulos.github.io/ivx/reference/elliott_cf.md)
-runs the regression, reports the Wald test with Eicker-White standard
-errors and the correlation that remains between the regression residuals
-and the predictor innovations, which should be near zero.
+runs the regression, reports the paper’s Wald test (`robust = TRUE` for
+Eicker-White standard errors) and the correlation that remains between
+the regression residuals and the predictor innovations, which should be
+near zero.
 
 ``` r
 
@@ -193,10 +204,9 @@ elliott_cf(Ret ~ DP, ~ TBL, data = kms, lags = 1)
 #> Control-function predictive regression (Elliott, 2011), 1 covariate lag(s)
 #> 
 #>    Estimate Std. Error t value Pr(>|t|)
-#> DP 0.005605   0.005102   1.099    0.272
-#> (Eicker-White standard errors)
+#> DP 0.005605   0.003798   1.476     0.14
 #> 
-#> Wald statistic: 1.207 on 1 DF, p-value 0.2719
+#> Wald statistic: 2.178 on 1 DF, p-value 0.14
 #> Remaining innovation correlation: DP -0.977
 ```
 
@@ -234,9 +244,12 @@ hlt_test(Ret ~ DP, data = kms)
 #> 
 #> Hybrid predictability test (Harvey, Leybourne & Taylor, 2021)
 #> 
-#> Selected test: T~_con (quasi-GLS-demeaned t, conservative critical value)
-#> statistic = 1.298, 5% critical value = 1.944 (alternative: beta > 0): do not reject
-#> slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298, ADF = -5.97 (p = 21, cutoff -128.6), rho_xy = -0.9485
+#> Selected test: T~_con
+#>   quasi-GLS-demeaned t, conservative critical value
+#> Alternative: beta > 0
+#> Statistic = 1.298, 5% critical value = 1.944: do not reject
+#> Slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298
+#> ADF = -5.97 (lags = 21, cutoff = -128.6), rho_xy = -0.9485
 hlt_test(Ret ~ TBL, data = kms, alternative = "less", level = 0.1)
 #> 
 #> Call:
@@ -245,9 +258,12 @@ hlt_test(Ret ~ TBL, data = kms, alternative = "less", level = 0.1)
 #> 
 #> Hybrid predictability test (Harvey, Leybourne & Taylor, 2021)
 #> 
-#> Selected test: T_con (OLS-demeaned t, conservative critical value)
-#> statistic = -1.403, 10% critical value = -1.306 (alternative: beta < 0): reject
-#> slope = -0.07836, t = -1.403, t (quasi-GLS) = -1.384, ADF = -6.707 (p = 6, cutoff -128.6), rho_xy = -0.05541
+#> Selected test: T_con
+#>   OLS-demeaned t, conservative critical value
+#> Alternative: beta < 0
+#> Statistic = -1.403, 10% critical value = -1.306: reject
+#> Slope = -0.07836, t = -1.403, t (quasi-GLS) = -1.384
+#> ADF = -6.707 (lags = 6, cutoff = -128.6), rho_xy = -0.05541
 ```
 
 In the paper’s design (\\T = 200\\, upper-tail 5% test) the empirical

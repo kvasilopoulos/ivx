@@ -154,7 +154,7 @@ summary(ma)
 #> Call:
 #> ivx_ar(formula = hpi ~ log(res) + cpi, data = ylpc, horizon = 1)
 #> 
-#> Auto () with AR terms q = 4
+#> Auto (BIC) with AR terms q = 4
 #> 
 #> Coefficients:
 #>            Estimate Std. Error t value Wald Ind Pr(> chi)  
@@ -382,9 +382,12 @@ hlt_test(Ret ~ DP, data = kms)
 #> 
 #> Hybrid predictability test (Harvey, Leybourne & Taylor, 2021)
 #> 
-#> Selected test: T~_con (quasi-GLS-demeaned t, conservative critical value)
-#> statistic = 1.298, 5% critical value = 1.944 (alternative: beta > 0): do not reject
-#> slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298, ADF = -5.97 (p = 21, cutoff -128.6), rho_xy = -0.9485
+#> Selected test: T~_con
+#>   quasi-GLS-demeaned t, conservative critical value
+#> Alternative: beta > 0
+#> Statistic = 1.298, 5% critical value = 1.944: do not reject
+#> Slope = 0.006172, t =  1.63, t (quasi-GLS) = 1.298
+#> ADF = -5.97 (lags = 21, cutoff = -128.6), rho_xy = -0.9485
 cy_test(Ret ~ DP, data = kms)
 #> 
 #> Call:
@@ -392,10 +395,15 @@ cy_test(Ret ~ DP, data = kms)
 #> 
 #> Bonferroni Q-test (Campbell & Yogo, 2006)
 #> 
-#> delta = -0.972, DF-GLS = -1.468 (p = 2), CI for c at levels (0.055, 0.082): [-9.319, 1.045], rho: [0.991, 1.001]
-#> OLS slope = 0.006193; Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
-#> 90% Bonferroni confidence interval for beta: [-0.000973, 0.01054]
-#> 5% one-sided Q-tests: H1 beta > 0 do not reject H0; H1 beta < 0 do not reject H0
+#> delta = -0.972, DF-GLS = -1.468 (lags = 2)
+#> CI for c at levels (0.055, 0.082): [-9.319, 1.045]
+#> CI for rho: [0.991, 1.001]
+#> OLS slope = 0.006193
+#> Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
+#> 90% Bonferroni CI for beta: [-0.000973, 0.01054]
+#> 5% one-sided Q-tests:
+#>   H1: beta > 0, do not reject H0
+#>   H1: beta < 0, do not reject H0
 ```
 
 [`cy_test()`](https://kvasilopoulos.github.io/ivx/reference/cy_test.md)

@@ -5,9 +5,9 @@ Demetrescu (2015): the predictive regression is estimated by 2SLS with
 Eicker-White standard errors (their eq. 12) using instruments that are
 less persistent than the predictor. Two families are available. Type-I
 instruments are transformations of the predictor itself: the fractional
-difference \\\Delta\_+^{d} x\_{t-1}\\ (`"frac"`) and the long difference
-\\x\_{t-1} - x\_{t-1-k_T}\\ (`"diff"`), which keep power when the
-predictor is stationary. Type-II instruments are deterministic and
+difference \\\Delta\_+^{1-d} x\_{t-1}\\ (`"frac"`) and the long
+difference \\x\_{t-1} - x\_{t-k_T}\\ (`"diff"`), which keep power when
+the predictor is stationary. Type-II instruments are deterministic and
 correlate with a near-integrated predictor only: the sine function
 \\\sin(\pi t/T)\\ (`"sin"`). Their 2SLS combination (`"comb"`, the
 paper's `IVcomb` and the authors' recommendation) is asymptotically
@@ -46,7 +46,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -58,13 +58,15 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - d:
 
-  order of the fractional difference for `"frac"`, in (0, 1/2\]; the
-  paper uses 1/2.
+  memory of the fractional instrument \\\Delta\_+^{1-d} x\_{t-1}\\ for
+  `"frac"` and `"comb"` (Section 2.2, case 3), in (0, 1/2\]; the paper's
+  simulations use 1/2.
 
 - kappa, eta:
 
-  the long-difference lag is \\k_T = \lfloor \kappa T^\eta \rfloor\\
-  (paper: 0.2 and 0.85), truncated to \\t - 1\\.
+  the long-difference lag is \\k_T = \min\\\lfloor \kappa T^\eta
+  \rfloor, t - 1\\\\ (Section 2.2, case 4), with \\\kappa \> 0\\, \\0 \<
+  \eta \< 1\\; the paper's simulations use 0.2 and 0.85.
 
 - na.action:
 
@@ -96,8 +98,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - ...:
 
-  additional arguments to be passed to the low level regression fitting
-  functions (see [lm](https://rdrr.io/r/stats/lm.html)).
+  currently unused.
 
 - digits:
 

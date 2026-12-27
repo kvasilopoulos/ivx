@@ -57,7 +57,7 @@ m
 #> ivx_ar(formula = hpi ~ log(res) + cpi, data = ylpc, horizon = 1)
 #> 
 #> Lag Selection:
-#> Auto (bic) with AR terms q = 4
+#> Auto (BIC) with AR terms q = 4
 #> 
 #> Coefficients:
 #>   log(res)         cpi  
@@ -67,7 +67,7 @@ summary(m)
 #> Call:
 #> ivx_ar(formula = hpi ~ log(res) + cpi, data = ylpc, horizon = 1)
 #> 
-#> Auto () with AR terms q = 4
+#> Auto (BIC) with AR terms q = 4
 #> 
 #> Coefficients:
 #>            Estimate Std. Error t value Wald Ind Pr(> chi)  

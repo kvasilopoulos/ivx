@@ -57,7 +57,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -65,8 +65,11 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - lag_max:
 
-  maximum ADF lag order for the BIC search; the default is \\\lfloor 12
-  (T/100)^{1/4} \rfloor\\ lagged differences.
+  maximum ADF lag order for the BIC search. Campbell and Yogo (2006,
+  Section 5) cap the autoregressive order at 4, 6 and 8 for annual,
+  quarterly and monthly data; the default \\\lfloor 12 (T/100)^{1/4}
+  \rfloor\\ lagged differences is the frequency-free rule Harvey et
+  al. (2021) use for the Q-test.
 
 - na.action:
 
@@ -128,9 +131,14 @@ cy_test(Ret ~ DP, data = kms)
 #> 
 #> Bonferroni Q-test (Campbell & Yogo, 2006)
 #> 
-#> delta = -0.972, DF-GLS = -1.468 (p = 2), CI for c at levels (0.055, 0.082): [-9.319, 1.045], rho: [0.991, 1.001]
-#> OLS slope = 0.006193; Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
-#> 90% Bonferroni confidence interval for beta: [-0.000973, 0.01054]
-#> 5% one-sided Q-tests: H1 beta > 0 do not reject H0; H1 beta < 0 do not reject H0
+#> delta = -0.972, DF-GLS = -1.468 (lags = 2)
+#> CI for c at levels (0.055, 0.082): [-9.319, 1.045]
+#> CI for rho: [0.991, 1.001]
+#> OLS slope = 0.006193
+#> Q-estimates at the ends of the rho interval: 0.009076, 0.0004903
+#> 90% Bonferroni CI for beta: [-0.000973, 0.01054]
+#> 5% one-sided Q-tests:
+#>   H1: beta > 0, do not reject H0
+#>   H1: beta < 0, do not reject H0
 #> 
 ```

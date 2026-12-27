@@ -21,9 +21,9 @@ from the user
 ## Usage
 
 ``` r
-elliott_cf(formula, covariates, data, lags = 0, robust = TRUE, na.action)
+elliott_cf(formula, covariates, data, lags = 0, robust = FALSE, na.action)
 
-elliott_cf_fit(y, x, z, lags = 0, robust = TRUE)
+elliott_cf_fit(y, x, z, lags = 0, robust = FALSE)
 
 # S3 method for class 'elliott_cf'
 print(x, digits = max(3L, getOption("digits") - 3L), ...)
@@ -43,7 +43,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -55,7 +55,8 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - robust:
 
-  logical; if `TRUE` (default) Eicker-White standard errors are used.
+  logical; if `TRUE` Eicker-White standard errors are used. The default
+  `FALSE` is the conventional Wald statistic of the paper (Theorem 2).
 
 - na.action:
 
@@ -124,10 +125,9 @@ elliott_cf(Ret ~ DP, ~ TBL, data = kms)
 #> Control-function predictive regression (Elliott, 2011), 0 covariate lag(s)
 #> 
 #>    Estimate Std. Error t value Pr(>|t|)
-#> DP 0.005664   0.005099   1.111    0.267
-#> (Eicker-White standard errors)
+#> DP 0.005664   0.003799   1.491    0.136
 #> 
-#> Wald statistic: 1.234 on 1 DF, p-value 0.2667
+#> Wald statistic: 2.223 on 1 DF, p-value 0.136
 #> Remaining innovation correlation: DP -0.977 
 #> 
 ```

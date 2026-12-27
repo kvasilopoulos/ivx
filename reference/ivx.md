@@ -40,7 +40,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - data:
 
-  n optional data frame, list or environment (or object coercible by
+  an optional data frame, list or environment (or object coercible by
   [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html) to a data
   frame) containing the variables in the model. If not found in data,
   the variables are taken from environment(formula), typically the
@@ -127,8 +127,7 @@ print(x, digits = max(3L, getOption("digits") - 3L), ...)
 
 - ...:
 
-  additional arguments to be passed to the low level regression fitting
-  functions (see [lm](https://rdrr.io/r/stats/lm.html)).
+  currently unused.
 
 - digits:
 

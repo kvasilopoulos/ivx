@@ -40,10 +40,10 @@ checks run locally on 2026-09-13; `[ ]` items are for the maintainer.
 `devtools::test()` — 0 failures (parallel bootstrap test skipped on
 CRAN)
 
-[`covr::package_coverage()`](http://covr.r-lib.org/reference/package_coverage.md)
+[`covr::package_coverage()`](https://covr.r-lib.org/reference/package_coverage.html)
 — 94%
 
-[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling//reference/spell_check_package.html)
+[`spelling::spell_check_package()`](https://docs.ropensci.org/spelling/reference/spell_check_package.html)
 — 0 (Language en-GB, `inst/WORDLIST` updated)
 
 `urlchecker::url_check()` — all URLs OK. The DOI badge in README now

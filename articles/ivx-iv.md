@@ -16,11 +16,11 @@ whatever the local-to-unity parameter \\c\\.
 
 Type-I instruments are functions of the predictor:
 
-- `"frac"`: the truncated fractional difference \\\Delta\_+^{d}
-  x\_{t-1}\\, \\d = 1/2\\ by default — \\I(1/2)\\ when \\x\\ is
-  \\I(1)\\, still informative when \\x\\ is stationary;
-- `"diff"`: the long difference \\x\_{t-1} - x\_{t-1-k_T}\\ with \\k_T =
-  \lfloor 0.2\\T^{0.85} \rfloor\\;
+- `"frac"`: the truncated fractional difference \\\Delta\_+^{1-d}
+  x\_{t-1}\\, \\d = 1/2\\ by default — \\I(d)\\ when \\x\\ is \\I(1)\\,
+  still informative when \\x\\ is stationary;
+- `"diff"`: the long difference \\x\_{t-1} - x\_{t-k_T}\\ with \\k_T =
+  \min\\\lfloor 0.2\\T^{0.85} \rfloor, t - 1\\\\;
 - the IVX filter of Kostakis et al. (2015) is the paper’s “mild
   integration” case
   ([`ivx()`](https://kvasilopoulos.github.io/ivx/reference/ivx.md)).
@@ -60,7 +60,7 @@ summary(ivx_iv(Ret ~ DP + TBL, data = kms))
 sapply(c("comb", "sin", "frac", "diff"),
        function(i) ivx_iv(Ret ~ DP, data = kms, instruments = i)$tstat)
 #>    comb.DP     sin.DP    frac.DP    diff.DP 
-#>  0.4900820  0.4655899 -0.7089655 -1.6445824
+#>  0.4900820  0.4655899 -0.7089655  1.0500299
 ```
 
 ## Replication of Table 1
